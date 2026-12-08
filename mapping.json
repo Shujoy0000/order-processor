@@ -1,0 +1,56 @@
+{
+  "products": {
+    "আলোর ঝলক": "ALOR JHALAK",
+    "চুম্বকের চমক": "CHUMBAKER CHAMAK",
+    "তড়িৎ তাণ্ডব": "TARIT TANDOB",
+    "রসায়ন রহস্য": "RASHAYON RAHOSSHO",
+    "অদ্ভুত মাপজোখ": "ODVUT MAPJOKH",
+    "ট্যানগ্রাম": "MAGNETIC TANGRAM",
+    "পঞ্চম শ্রেণি": "CLASS FIVE Kit",
+    "ফোকাস চ্যালেঞ্জ": "FOCUS CHALLENGE- BANGLA VERSION",
+    "ফোকাস চ্যালেঞ্জ কিট": "FOCUS CHALLENGE- BANGLA VERSION",
+    "মজার পেরিস্কোপ": "MOJAR PERISCOPE",
+    "Mystery of Chemistry": "MYSTERY OF CHEMISTRY",
+    "Amazing Electricity": "AMAZING ELECTRICITY",
+    "Fun with Measurement": "FUN WITH MEASUREMENT",
+    "Magic of Magnet": "MAGIC OF MAGNET",
+    "Color of Light": "COLOR OF LIGHT",
+    "Focus Challenge": "FOCUS CHALLENGE- ENGLISH VERSION",
+    "Focus challenge – English Version": "FOCUS CHALLENGE- ENGLISH VERSION",
+    "মহাকাশের জগৎ": "MOHAKASHER JAGAT",
+    "ব্রেইন বুস্টার": "Brain Booster",
+    "ব্রেইন বুস্টার ২": "Brain Booster-2",
+    "ব্রেইন বুস্টার-২": "Brain Booster-2",
+    "ব্রেইন বুস্টার 2": "Brain Booster-2",
+    "Brain Booster 2": "Brain Booster-2",
+    "Power Of Personality": "Power Of Personality",
+    "BABY VISION BOOSTER 1": "BABY VISION BOOSTER 1",
+    "BABY VISION BOOSTER 2": "BABY VISION BOOSTER 2",
+    "BABY VISION BOOSTER 3": "BABY VISION BOOSTER 3",
+    "ছোটদের Memory & Brain Booster – প্রোগ্রাম ফি (৩ মাস)": "ছোটদের Memory & Brain Booster – প্রোগ্রাম ফি (৩ মাস)"
+  },
+  "packages": {
+    "ব্রেইন ডেভেলপমেন্ট প্যাকেজ": [
+      "MAGNETIC TANGRAM",
+      "FOCUS CHALLENGE- BANGLA VERSION",
+      "Brain Booster"
+    ],
+    "Little Genius Package": [
+      "CHUMBAKER CHAMAK",
+      "MOHAKASHER JAGAT",
+      "MOJAR PERISCOPE"
+    ],
+    "জুনিয়র সায়েন্টিস্ট প্যাকেজ": [
+      "ALOR JHALAK",
+      "CHUMBAKER CHAMAK",
+      "TARIT TANDOB",
+      "RASHAYON RAHOSSHO",
+      "ODVUT MAPJOKH"
+    ],
+    "Baby vision booster Package": [
+      "BABY VISION BOOSTER 1",
+      "BABY VISION BOOSTER 2",
+      "BABY VISION BOOSTER 3"
+    ]
+  }
+}
