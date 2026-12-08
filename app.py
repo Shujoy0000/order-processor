@@ -5,6 +5,8 @@ import os
 import re
 import json
 import unicodedata
+import html as html_lib
+import streamlit.components.v1 as components
  
 # লোগো ফাইলের নাম চেক করা
 logo_path = "logo.jpg"
@@ -241,6 +243,46 @@ def map_product(raw_name):
     """সিঙ্গেল প্রোডাক্টের শীটের নাম। না পেলে None।"""
     return MAPPING_KEYS.get(match_key(raw_name))
  
+def to_tsv(df):
+    """গুগল শীটে পেস্ট করার মতো টেক্সট: কলাম ট্যাব দিয়ে আলাদা, প্রতিটা অর্ডার এক লাইনে, হেডার ছাড়া।"""
+    def cell(v):
+        if v is None or (isinstance(v, float) and pd.isna(v)):
+            return ""
+        if isinstance(v, float) and v.is_integer():
+            v = int(v)
+        return re.sub(r'[\t\r\n]+', ' ', str(v)).strip()
+    return "\n".join("\t".join(cell(v) for v in row) for row in df.itertuples(index=False))
+ 
+def copy_button(text, label="📋 সব অর্ডার কপি করুন"):
+    """ক্লিক করলে লেখাটা ক্লিপবোর্ডে কপি হবে।"""
+    payload = json.dumps(text)
+    components.html(f"""
+    <button id="cp" style="background:#FF6600;color:#fff;border:none;border-radius:8px;
+        padding:10px 22px;font-size:17px;font-weight:700;cursor:pointer;font-family:sans-serif;">
+        {html_lib.escape(label)}</button>
+    <span id="msg" style="margin-left:12px;font-family:sans-serif;font-size:15px;color:#1a7f37;"></span>
+    <script>
+    const text = {payload};
+    const btn = document.getElementById("cp"), msg = document.getElementById("msg");
+    function fallback() {{
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        let ok = false; try {{ ok = document.execCommand("copy"); }} catch (e) {{}}
+        document.body.removeChild(ta); return ok;
+    }}
+    function done(ok) {{
+        msg.style.color = ok ? "#1a7f37" : "#c00";
+        msg.textContent = ok ? "✅ কপি হয়েছে! এখন গুগল শীটে গিয়ে Ctrl+V চাপুন" : "কপি হয়নি, নিচের ফাইল ডাউনলোড করে নিন";
+    }}
+    btn.addEventListener("click", () => {{
+        if (navigator.clipboard && window.isSecureContext) {{
+            navigator.clipboard.writeText(text).then(() => done(true), () => done(fallback()));
+        }} else {{ done(fallback()); }}
+    }});
+    </script>
+    """, height=60)
+ 
 def clean_phone(phone):
     if not phone: return ""
     p = str(phone).strip()
@@ -350,6 +392,9 @@ if uploaded_file:
                        "গুগল শীটে পেস্ট করার আগে চেক করুন, আর বাম পাশের **প্রোডাক্ট ম্যাপিং** প্যানেলে যোগ করে সেভ করুন, তারপর ফাইলটা আবার আপলোড করুন:\n\n" + lines)
  
         st.dataframe(result_df)
+ 
+        # নিচে বামে কপি বাটন: ক্লিক করলে সব অর্ডার (হেডার ছাড়া) কপি হবে, সরাসরি গুগল শীটে পেস্ট করা যাবে
+        copy_button(to_tsv(result_df))
  
         output = io.BytesIO()
         with pd.ExcelWriter(output, engine='xlsxwriter') as writer:
